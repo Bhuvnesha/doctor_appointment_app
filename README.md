@@ -1,3 +1,38 @@
+# Doctor Appointment App
+
+A Laravel 12 application for booking doctor appointments (work in progress).
+
+## Local setup
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+php artisan serve
+```
+
+## Creating the first admin
+
+Admin pages (`/admin/dashboard`, `/admin/departments`) require a user with
+the `admin` role. Create the first admin by setting these values in your
+local `.env` (never commit real values), then running the seeder:
+
+```dotenv
+ADMIN_NAME="Your Name"
+ADMIN_EMAIL=you@example.com
+ADMIN_PASSWORD=a-long-random-password
+```
+
+```bash
+php artisan db:seed --class=AdminUserSeeder
+```
+
+`ADMIN_PASSWORD` must be at least 12 characters. Re-running the seeder with
+a new password resets that admin's password. Sign in at `/admin/login`.
+
+---
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">

@@ -1,6 +1,10 @@
-@if(session('success'))
-    <div class="alert alert-success">
-        {{ session('success') }}
+@if ($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
     </div>
 @endif
 
@@ -10,18 +14,17 @@
 <table>
     <tr>
         <td>Name</td>
-        <td><input type="text" name="name" value="{{old('name')}}"></td>
+        <td><input type="text" name="name" value="{{ old('name') }}" required></td>
     </tr>
     <tr>
         <td>Slug</td>
-        <td><input type="text" name="slug" value="{{old('slug')}}"></td>
+        <td><input type="text" name="slug" value="{{ old('slug') }}" required>
+            <small>Lowercase letters, numbers and hyphens, e.g. cardiology</small></td>
     </tr>
-
-    <tr>    
+    <tr>
         <td>Description</td>
-        <td><textarea name="description" id="description"></textarea></td>
+        <td><textarea name="description" id="description">{{ old('description') }}</textarea></td>
     </tr>
-
     <tr>
         <td></td>
         <td><button type="submit">Save</button></td>
