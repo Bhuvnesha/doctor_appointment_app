@@ -145,8 +145,11 @@ footer span{color:var(--teal-mid);}
         <li id="nav-admin-btn" class="nav-item">
           <a class="nav-link admin-link" href="{{ route('admin.login') }}"><i class="bi bi-shield-lock me-1"></i>Admin Dashboard</a>
         </li>
-        <li id="nav-logout-btn" class="nav-item" style="display:none;">
-          <a class="nav-link logout-link" href="#" onclick="doLogout()"><i class="bi bi-box-arrow-right me-1"></i>Logout</a>
+        <li class="nav-item">
+          <form method="POST" action="{{ route('admin.logout') }}" class="d-inline">
+            @csrf
+            <button type="submit" class="nav-link logout-link" style="background:none;border:none;"><i class="bi bi-box-arrow-right me-1"></i>Logout</button>
+          </form>
         </li>
       </ul>
     </div>
@@ -159,11 +162,11 @@ footer span{color:var(--teal-mid);}
     <div class="container">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
         <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.9);font-size:0.82rem;font-weight:500;padding:6px 14px;border-radius:20px;">
-          <i class="bi bi-shield-check"></i> Logged in as <strong style="margin-left:3px;">Administrator</strong>
+          <i class="bi bi-shield-check"></i> Logged in as <strong style="margin-left:3px;">{{ auth()->user()->name }}</strong>
         </div>
         <div style="display:flex;gap:8px;">
           <button onclick="showPage('book')" style="background:rgba(255,255,255,0.12);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:0.82rem;cursor:pointer;"><i class="bi bi-plus me-1"></i>New Appointment</button>
-          <button onclick="doLogout()" style="background:rgba(255,255,255,0.12);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:0.82rem;cursor:pointer;"><i class="bi bi-box-arrow-right me-1"></i>Logout</button>
+          <form method="POST" action="{{ route('admin.logout') }}" class="d-inline">@csrf<button type="submit" style="background:rgba(255,255,255,0.12);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:0.82rem;cursor:pointer;"><i class="bi bi-box-arrow-right me-1"></i>Logout</button></form>
         </div>
       </div>
     </div>

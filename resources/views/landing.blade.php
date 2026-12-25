@@ -303,7 +303,6 @@ footer span{color:var(--teal-mid);}
         <a href="#" style="font-size:0.83rem;color:var(--teal);">Forgot password?</a>
       </div>
       <button class="btn-book" onclick="doLogin()"><i class="bi bi-box-arrow-in-right me-2"></i>Sign In</button>
-      <div class="hint-box"><i class="bi bi-info-circle me-1"></i>Demo credentials — username: <strong>admin</strong> &nbsp;|&nbsp; password: <strong>admin123</strong></div>
     </div>
   </div>
 </div>

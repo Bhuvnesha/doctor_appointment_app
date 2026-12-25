@@ -143,10 +143,7 @@ footer span{color:var(--teal-mid);}
       <ul class="navbar-nav gap-2 align-items-center">
         <li class="nav-item"><a class="nav-link" href="{{route('booking')}}"><i class="bi bi-calendar-plus me-1"></i>Book Now</a></li>
         <li id="nav-admin-btn" class="nav-item">
-          <a class="nav-link admin-link" href="#" onclick="showPage('login')"><i class="bi bi-shield-lock me-1"></i>Admin Dashboard</a>
-        </li>
-        <li id="nav-logout-btn" class="nav-item" style="display:none;">
-          <a class="nav-link logout-link" href="#" onclick="doLogout()"><i class="bi bi-box-arrow-right me-1"></i>Logout</a>
+          <a class="nav-link admin-link" href="{{ route('admin.login') }}"><i class="bi bi-shield-lock me-1"></i>Admin Dashboard</a>
         </li>
       </ul>
     </div>
@@ -162,27 +159,29 @@ footer span{color:var(--teal-mid);}
       <h3>Admin Login</h3>
       <p class="sub">Enter your credentials to access the dashboard</p>
 
-      <div class="login-error" id="loginError"><i class="bi bi-exclamation-triangle me-2"></i><span id="loginErrorMsg">Invalid username or password.</span></div>
+      @if ($errors->any())
+        <div class="login-error" style="display:block;"><i class="bi bi-exclamation-triangle me-2"></i><span>{{ $errors->first() }}</span></div>
+      @endif
 
-      <div class="mb-3">
-        <label class="form-label">Username</label>
-        <input type="text" class="form-control" id="l-user" placeholder="admin" autocomplete="username"/>
-      </div>
-      <div class="mb-3">
-        <label class="form-label">Password</label>
-        <div class="pw-wrap">
-          <input type="password" class="form-control" id="l-pass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/>
-          <button class="show-pw" onclick="togglePw()" id="eyeBtn"><i class="bi bi-eye" id="eyeIcon"></i></button>
+      <form method="POST" action="{{ route('admin.login.store') }}">
+        @csrf
+        <div class="mb-3">
+          <label class="form-label" for="email">Email</label>
+          <input type="email" class="form-control" id="email" name="email" value="{{ old('email') }}" placeholder="you@example.com" autocomplete="username" required autofocus/>
         </div>
-      </div>
-      <div class="mb-4 d-flex align-items-center justify-content-between">
-        <label style="font-size:0.83rem;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer;">
-          <input type="checkbox" id="rememberMe" style="accent-color:var(--teal);"/> Remember me
-        </label>
-        <a href="#" style="font-size:0.83rem;color:var(--teal);">Forgot password?</a>
-      </div>
-      <button class="btn-book" onclick="doLogin()"><i class="bi bi-box-arrow-in-right me-2"></i>Sign In</button>
-      <div class="hint-box"><i class="bi bi-info-circle me-1"></i>Demo credentials — username: <strong>admin</strong> &nbsp;|&nbsp; password: <strong>admin123</strong></div>
+        <div class="mb-3">
+          <label class="form-label" for="password">Password</label>
+          <div class="pw-wrap">
+            <input type="password" class="form-control" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required/>
+          </div>
+        </div>
+        <div class="mb-4 d-flex align-items-center justify-content-between">
+          <label style="font-size:0.83rem;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" name="remember" value="1" style="accent-color:var(--teal);"/> Remember me
+          </label>
+        </div>
+        <button type="submit" class="btn-book"><i class="bi bi-box-arrow-in-right me-2"></i>Sign In</button>
+      </form>
     </div>
   </div>
 </div>
